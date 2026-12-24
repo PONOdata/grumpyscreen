@@ -1,6 +1,9 @@
 name: automerge
 on:
-  pull_request_target:
+  # Plain pull_request: GitHub blocks the _target trigger in public repos since
+  # 2026-12-02, and every run failed at startup. Our own branches still get the
+  # secrets here. A fork does not, so the job below skips forks.
+  pull_request:
     types: [opened, reopened, ready_for_review, synchronize]
 permissions:
   contents: write
@@ -10,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   enable:
-    if: ${{ github.event.pull_request.draft == false }}
+    if: ${{ !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository }}
     # GitHub-hosted. Since 2026-10-14 every self-hosted runner sits in the
     # enterprise's private pool, which public repos cannot use (Jack's call).
     runs-on: ubuntu-latest
