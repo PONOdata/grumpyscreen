@@ -45,7 +45,7 @@ jobs:
       CXX: ${{ matrix.arch }}
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       with:
         submodules: recursive
 
@@ -85,12 +85,12 @@ jobs:
         chmod +x ./release.sh
         ./release.sh ${{ matrix.asset }} ${{ github.sha }} ${{ github.ref_name }}
 
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
       with:
         name: ${{ matrix.asset }}
         path: ./${{ matrix.asset }}.tar.gz
 
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
       with:
         name: ${{ matrix.asset }}-debug
         path: ./${{ matrix.asset }}-debug.tar.gz
@@ -145,7 +145,7 @@ jobs:
     if: github.event_name == 'push' && github.ref_name == 'pono'
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+    - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
       with:
         path: dist
         merge-multiple: true
@@ -153,7 +153,7 @@ jobs:
     # Named one by one so a missing tarball fails the release instead of
     # publishing a short set.
     - name: branch release
-      uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+      uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3
       with:
         name: build/pono
         tag_name: build/pono
